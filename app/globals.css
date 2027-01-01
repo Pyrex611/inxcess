@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+::-webkit-scrollbar { width: 6px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #FAFAFA; }
+    ::-webkit-scrollbar-thumb { background: #D1CFC9; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0D0D0D; }
+
+    /* Hide scrollbar inside horizontal rails while retaining full scroll */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Fluid ~25% reduction on narrow screens with viewport responsiveness */
+    .card-rail-item {
+      width: clamp(190px, 55vw, 245px);
+    }
+    @media (min-width: 640px) {
+      .card-rail-item {
+        width: clamp(235px, 38vw, 295px);
+      }
+    }
+    @media (min-width: 1024px) {
+      .card-rail-item {
+        width: 330px;
+      }
+    }
+
+    /* Squircle (continuous curvature / superellipse) rounding */
+    .squircle-xs { border-radius: 10px; }
+    .squircle-sm { border-radius: 14px; }
+    .squircle-md { border-radius: 22px; }
+    .squircle-lg { border-radius: 32px; }
+
+    @supports (corner-shape: squircle) {
+      .squircle-xs { border-radius: 10px; corner-shape: squircle; }
+      .squircle-sm { border-radius: 16px; corner-shape: squircle; }
+      .squircle-md { border-radius: 26px; corner-shape: squircle; }
+      .squircle-lg { border-radius: 38px; corner-shape: squircle; }
+    }
+
+    .product-card:hover .quick-add-bar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .product-card:hover .product-img {
+      transform: scale(1.04);
+    }
+    .glass-nav {
+      background: rgba(250, 250, 250, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    @keyframes smoothReveal {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-reveal {
+      animation: smoothReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
