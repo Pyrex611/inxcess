@@ -922,6 +922,28 @@
 
       const whatsappUrl = `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
+      saveOrder(
+        cart.map(({ id, name, size, qty, price }) => ({ id, name, size, qty, price })),
+        subtotal
+      );
+    }
+
+    function saveOrder(items, subtotal) {
+      const cfg = window.__APP_CONFIG || {};
+      if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) return;
+      fetch(`${cfg.supabaseUrl}/rest/v1/orders`, {
+        method: 'POST',
+        headers: {
+          apikey: cfg.supabaseAnonKey,
+          Authorization: `Bearer ${cfg.supabaseAnonKey}`,
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal'
+        },
+        body: JSON.stringify({ items, subtotal })
+      }).then((res) => {
+        if (!res.ok) console.error('Order save failed:', res.status);
+      }).catch((err) => console.error('Order save failed:', err));
     }
 
     function openCart() {
