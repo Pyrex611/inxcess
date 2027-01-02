@@ -662,6 +662,16 @@
       const container = document.getElementById('departments-container');
       const q = searchQuery.toLowerCase().trim();
 
+      // Preserve each rail's and filter row's horizontal scroll position across re-renders
+      const railScroll = {};
+      const catsScroll = {};
+      DEPARTMENTS.forEach(dept => {
+        const rail = document.getElementById(`rail-${dept.id}`);
+        if (rail) railScroll[dept.id] = rail.scrollLeft;
+        const cats = document.getElementById(`cats-${dept.id}`);
+        if (cats) catsScroll[dept.id] = cats.scrollLeft;
+      });
+
       container.innerHTML = DEPARTMENTS.map(dept => {
         const activeCat = activeFilters[dept.id];
         const filteredItems = dept.items.filter(item => {
@@ -688,7 +698,7 @@
 
               <!-- Sub-Category Menu Headers + Horizontal Scroll Arrows -->
               <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2 sm:gap-2.5">
-                <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5">
+                <div id="cats-${dept.id}" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5">
                   ${dept.categories.map(cat => {
                     const isActive = activeCat === cat.id;
                     return `
@@ -779,6 +789,13 @@
           </section>
         `;
       }).join('');
+
+      DEPARTMENTS.forEach(dept => {
+        const rail = document.getElementById(`rail-${dept.id}`);
+        if (rail && railScroll[dept.id]) rail.scrollLeft = railScroll[dept.id];
+        const cats = document.getElementById(`cats-${dept.id}`);
+        if (cats && catsScroll[dept.id]) cats.scrollLeft = catsScroll[dept.id];
+      });
 
       lucide.createIcons();
     }

@@ -16,7 +16,7 @@ const BODY_HTML = `
       <div class="flex items-center gap-3 sm:gap-6 md:gap-8 min-w-0">
         <a href="#" class="flex items-center gap-2 sm:gap-2.5 min-w-0">
           <img src="JAYELLE.JPEG" alt="JAYELLE COLLECTIONS Logo" class="w-7 h-7 sm:w-8 sm:h-8 object-contain squircle-xs shrink-0" />
-          <span class="font-serif text-sm sm:text-lg md:text-xl lg:text-2xl tracking-[0.1em] sm:tracking-[0.14em] md:tracking-[0.16em] font-medium uppercase truncate">
+          <span class="font-serif text-[15px] sm:text-xl md:text-xl lg:text-2xl xl:text-3xl tracking-[0.05em] sm:tracking-[0.12em] lg:tracking-[0.04em] xl:tracking-[0.12em] font-semibold uppercase truncate">
             JAYELLE COLLECTIONS
           </span>
         </a>
